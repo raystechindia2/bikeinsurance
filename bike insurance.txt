@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeProtect: Instant Two-Wheeler Insurance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family for a professional look -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold text-blue-700 tracking-tight">
+                Bike<span class="text-green-500">Protect</span>
+            </h1>
+            <button onclick="document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });"
+                class="px-4 py-2 bg-green-500 text-white font-semibold rounded-lg shadow-lg hover:bg-green-600 transition duration-300 transform hover:scale-105">
+                Get Discount Now
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section with Discount Banner -->
+    <main class="flex-grow">
+        <section class="hero-gradient text-white py-16 sm:py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-block px-6 py-2 mb-4 bg-yellow-400 text-blue-900 font-extrabold text-sm sm:text-lg rounded-full shadow-2xl animate-pulse">
+                    LIMITED TIME OFFER!
+                </div>
+                <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
+                    ₹200 OFF <span class="block lg:inline text-yellow-300">on Every Bike Insurance</span>
+                </h2>
+                <p class="text-xl sm:text-2xl font-light mb-8 opacity-90 max-w-3xl mx-auto">
+                    Secure your ride instantly with India's fastest claims process. Zero paperwork, maximum savings.
+                </p>
+                <button onclick="document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });"
+                    class="px-10 py-4 bg-white text-blue-700 font-bold text-xl rounded-xl shadow-2xl hover:bg-gray-100 transition duration-300 transform hover:scale-105 ring-4 ring-yellow-400">
+                    Insure Your Bike in 60 Seconds
+                </button>
+            </div>
+        </section>
+
+        <!-- Quote Form Section -->
+        <section id="quote-form-section" class="py-12 sm:py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-xl border-t-4 border-green-500">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                        Instant Quote Calculator
+                    </h3>
+                    
+                    <!-- Input Form -->
+                    <div id="input-step">
+                        <label for="bike-number" class="block text-lg font-medium text-gray-700 mb-2">
+                            Enter Your Bike Registration Number (e.g., MH01AB1234)
+                        </label>
+                        <input type="text" id="bike-number" placeholder="Enter Registration Number"
+                            class="w-full p-4 border border-gray-300 rounded-lg text-lg focus:ring-green-500 focus:border-green-500 uppercase tracking-wider"
+                            maxlength="10" required>
+                        <p class="text-sm text-gray-500 mt-2">Need a quote for a brand new bike? Click here.</p>
+
+                        <button id="get-quote-button"
+                            class="w-full mt-6 px-6 py-4 bg-blue-600 text-white font-extrabold text-xl rounded-xl shadow-lg hover:bg-blue-700 transition duration-300 transform hover:-translate-y-0.5"
+                            onclick="getInstantQuote()">
+                            Check Price & Apply Discount
+                        </button>
+                    </div>
+
+                    <!-- Loading and Result Display -->
+                    <div id="loading-indicator" class="hidden text-center mt-8">
+                        <div class="animate-spin inline-block w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full"></div>
+                        <p class="mt-4 text-blue-600 font-semibold">Fetching best plans... one moment!</p>
+                    </div>
+
+                    <!-- Quote Result Card (initially hidden) -->
+                    <div id="quote-result" class="hidden mt-8 bg-green-50 border-2 border-green-300 p-6 rounded-xl shadow-inner">
+                        <h4 class="text-2xl font-bold text-green-700 mb-4 text-center">
+                            🎉 Your Special Discount is Applied!
+                        </h4>
+                        <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 text-gray-800">
+                            <div class="text-center sm:text-left">
+                                <p class="text-lg font-medium">Policy Type (Mock):</p>
+                                <p id="policy-type" class="text-xl font-bold text-blue-700">Comprehensive Plan</p>
+                            </div>
+                            <div class="text-center sm:text-right">
+                                <p class="text-lg font-medium line-through text-red-500">Original Premium:</p>
+                                <p id="original-premium" class="text-2xl font-light line-through text-red-500">₹0</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-green-200 text-center">
+                             <p class="text-xl font-bold text-green-600">Applied Offer:</p>
+                             <p class="text-3xl font-extrabold text-blue-700 mt-1">
+                                - ₹200 Discount
+                            </p>
+                            <p class="text-xl font-bold text-gray-800 mt-4">Your Final Premium:</p>
+                            <p id="final-premium" class="text-5xl font-extrabold text-green-700">₹0</p>
+                        </div>
+                        <button class="w-full mt-8 py-3 bg-yellow-500 text-gray-900 font-bold text-lg rounded-lg hover:bg-yellow-600 transition duration-300">
+                            Buy Now & Save ₹200
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Benefits Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-3xl font-bold text-center text-gray-800 mb-12">Why Choose BikeProtect?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Benefit 1: Zero Paperwork -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg text-center border-b-4 border-blue-500 transform hover:scale-105 transition duration-300">
+                        <svg class="w-12 h-12 text-blue-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002.944 12c.045 4.095 1.54 7.636 4.398 10.024A13.567 13.567 0 0012 22a13.567 13.567 0 004.658-1.018c2.858-2.388 4.353-5.929 4.398-10.024a12.001 12.001 0 00-2.382-6.072z"></path></svg>
+                        <p class="text-xl font-semibold text-gray-900 mb-2">100% Digital Process</p>
+                        <p class="text-gray-600">Buy or renew your policy entirely online. No printouts, no physical forms, zero paperwork.</p>
+                    </div>
+
+                    <!-- Benefit 2: Lightning-Fast Claims -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg text-center border-b-4 border-green-500 transform hover:scale-105 transition duration-300">
+                        <svg class="w-12 h-12 text-green-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <p class="text-xl font-semibold text-gray-900 mb-2">Quick Claim Settlement</p>
+                        <p class="text-gray-600">Hassle-free claims with our dedicated claim support team and large network of cashless garages.</p>
+                    </div>
+
+                    <!-- Benefit 3: NCB Protection -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg text-center border-b-4 border-yellow-500 transform hover:scale-105 transition duration-300">
+                        <svg class="w-12 h-12 text-yellow-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2h-1a2 2 0 00-2 2v1m-4-10h12a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"></path></svg>
+                        <p class="text-xl font-semibold text-gray-900 mb-2">Big NCB Discounts</p>
+                        <p class="text-gray-600">Save up to 50% on your premium with our No Claim Bonus (NCB) transfer facility.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-12 bg-blue-700">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 class="text-3xl font-bold text-white mb-4">Don't Miss Out on Your ₹200 Discount!</h3>
+                <p class="text-lg text-blue-200 mb-6">Enter your bike details now and lock in the savings instantly.</p>
+                <button onclick="document.getElementById('quote-form-section').scrollIntoView({ behavior: 'smooth' });"
+                    class="px-8 py-3 bg-yellow-400 text-blue-900 font-bold text-xl rounded-lg shadow-xl hover:bg-yellow-500 transition duration-300 transform hover:scale-105">
+                    Start Saving Today!
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-bold mb-3 text-green-500">BikeProtect</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Careers</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-3">Policies</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Comprehensive</a></li>
+                        <li><a href="#" class="hover:text-white">Third-Party Only</a></li>
+                        <li><a href="#" class="hover:text-white">Own Damage</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-3">Add-Ons</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Zero Depreciation</a></li>
+                        <li><a href="#" class="hover:text-white">Roadside Assistance</a></li>
+                        <li><a href="#" class="hover:text-white">Engine Protection</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-3">Contact</h4>
+                    <p class="text-sm text-gray-400">Support: <a href="mailto:support@bikeprotect.in" class="hover:text-white">support@bikeprotect.in</a></p>
+                    <p class="text-sm text-gray-400">Toll-Free: 1800-123-4567</p>
+                    <p class="text-xs mt-4 text-gray-500">*₹200 discount applies to Own Damage/Comprehensive premiums only.</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center text-sm text-gray-500">
+                &copy; 2025 BikeProtect. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mock Quote Generation -->
+    <script>
+        const bikeNumberInput = document.getElementById('bike-number');
+        const getQuoteButton = document.getElementById('get-quote-button');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        const quoteResult = document.getElementById('quote-result');
+        const originalPremiumDisplay = document.getElementById('original-premium');
+        const finalPremiumDisplay = document.getElementById('final-premium');
+        const policyTypeDisplay = document.getElementById('policy-type');
+
+        /**
+         * Simple utility to generate a random number within a range.
+         * @param {number} min 
+         * @param {number} max 
+         * @returns {number}
+         */
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            // Returns a random integer between min (inclusive) and max (inclusive)
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * Handles the quote generation process (mocked).
+         */
+        function getInstantQuote() {
+            const bikeNumber = bikeNumberInput.value.trim();
+
+            // 1. Basic validation
+            if (bikeNumber.length < 5) {
+                // In a real app, this would be a custom modal/toast, not an alert.
+                alert('Please enter a valid Bike Registration Number.');
+                return;
+            }
+
+            // Reset view
+            quoteResult.classList.add('hidden');
+            getQuoteButton.disabled = true;
+
+            // Show loading indicator
+            loadingIndicator.classList.remove('hidden');
+
+            // 2. Simulate API Call (3 seconds delay)
+            setTimeout(() => {
+                // Hide loading
+                loadingIndicator.classList.add('hidden');
+
+                // 3. Mock Premium Calculation
+                // Base premium range is simulated between ₹1500 and ₹4500 (common range for Own Damage/Comprehensive)
+                let basePremium = getRandomInt(1500, 4500);
+                const discountAmount = 200;
+
+                // Ensure the premium is high enough to cover the discount
+                if (basePremium < discountAmount + 500) {
+                    basePremium = discountAmount + 500; // Minimum premium to show value
+                }
+                
+                const finalPremium = basePremium - discountAmount;
+                
+                // 4. Update UI with results
+                originalPremiumDisplay.textContent = `₹${basePremium.toLocaleString('en-IN')}`;
+                finalPremiumDisplay.textContent = `₹${finalPremium.toLocaleString('en-IN')}`;
+                policyTypeDisplay.textContent = getRandomPolicyType();
+
+                // Show result card
+                quoteResult.classList.remove('hidden');
+                getQuoteButton.disabled = false;
+            }, 3000); // 3-second simulation delay
+
+            // Simple helper for mock policy type
+            function getRandomPolicyType() {
+                const types = ["Comprehensive Plan + Zero Dep", "Comprehensive Plan (Standard)", "Own Damage Policy"];
+                return types[Math.floor(Math.random() * types.length)];
+            }
+        }
+    </script>
+</body>
+</html>
